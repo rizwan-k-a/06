@@ -30,10 +30,12 @@ sudo docker tag pgm6 <dockerhub-user>/pgm6
 sudo docker push <dockerhub-user>/pgm6
 
 >>Step 4: Push the image to GitHub Container Registry (GHCR)
->>Note: GitHub -> Settings -> Developer settings -> Personal access tokens -> Tokens (classic) -> Generate new token (tick repo and write:packages).
->>Replace <github-user> with your GitHub username in lowercase and paste the token as password.
+>>Note: Uses GitHub CLI (gh) for browser login. Install gh on Ubuntu if not already installed.
+>>Replace <github-user> with your GitHub username in lowercase.
 
-sudo docker login ghcr.io -u <github-user>
+sudo apt install -y gh
+gh auth login -s write:packages
+gh auth token | sudo docker login ghcr.io -u <github-user> --password-stdin
 sudo docker tag pgm6 ghcr.io/<github-user>/pgm6
 sudo docker push ghcr.io/<github-user>/pgm6
 
