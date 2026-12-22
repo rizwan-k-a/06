@@ -4,9 +4,9 @@ cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
 ├── Dockerfile
 └── requirement.txt
 
->>Step 1: Clone the repository and open the project folder
+>>Step 1: Create a project folder
 
-git clone https://github.com/rizwan-k-a/06.git
+mkdir 06
 cd 06
 
 >>Step 2: Build and test the Docker image
