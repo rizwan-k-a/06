@@ -22,10 +22,10 @@ sudo docker images
 sudo docker run -it pgm6
 
 >>Step 3: Push the image to Docker Hub
->>Note: Go to https://hub.docker.com -> Account settings -> Personal access tokens -> Generate new token (Read & Write).
->>Replace <dockerhub-user> with your Docker Hub username and paste the token as password.
+>>Note: Run docker login to open/use the Docker Hub website login (enter the one-time code in the browser).
+>>Replace <dockerhub-user> with your Docker Hub username.
 
-sudo docker login -u <dockerhub-user>
+sudo docker login
 sudo docker tag pgm6 <dockerhub-user>/pgm6
 sudo docker push <dockerhub-user>/pgm6
 
