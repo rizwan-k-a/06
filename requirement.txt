@@ -43,3 +43,15 @@ sudo docker push ghcr.io/<github-user>/pgm6
 
 Docker Hub: https://hub.docker.com/repositories/<dockerhub-user>
 GitHub Packages: https://github.com/<github-user>?tab=packages
+
+>>Step 6: Run on Minikube with Docker driver (if needed for the program)
+>>Note: Requires git, minikube, kubectl, and Docker installed on Ubuntu.
+
+git --version && docker --version && minikube version && kubectl version --client
+minikube start --driver=docker
+minikube image load pgm6
+kubectl run pgm6 --image=pgm6 --image-pull-policy=Never --restart=Never
+kubectl get pods
+kubectl logs pgm6
+kubectl delete pod pgm6
+minikube stop
