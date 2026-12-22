@@ -1,0 +1,43 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+06/
+├── Dockerfile
+└── requirement.txt
+
+>>Step 1: Clone the repository and open the project folder
+
+git clone https://github.com/rizwan-k-a/06.git
+cd 06
+
+>>Step 2: Build and test the Docker image
+
+sudo docker build -t pgm6 .
+
+>>Check that the image was created:
+
+sudo docker images
+
+>>Run the container to verify output (Hello World):
+
+sudo docker run -it pgm6
+
+>>Step 3: Push the image to Docker Hub
+>>Note: Go to https://hub.docker.com -> Account settings -> Personal access tokens -> Generate new token (Read & Write).
+>>Replace <dockerhub-user> with your Docker Hub username and paste the token as password.
+
+sudo docker login -u <dockerhub-user>
+sudo docker tag pgm6 <dockerhub-user>/pgm6
+sudo docker push <dockerhub-user>/pgm6
+
+>>Step 4: Push the image to GitHub Container Registry (GHCR)
+>>Note: GitHub -> Settings -> Developer settings -> Personal access tokens -> Tokens (classic) -> Generate new token (tick repo and write:packages).
+>>Replace <github-user> with your GitHub username in lowercase and paste the token as password.
+
+sudo docker login ghcr.io -u <github-user>
+sudo docker tag pgm6 ghcr.io/<github-user>/pgm6
+sudo docker push ghcr.io/<github-user>/pgm6
+
+>>Step 5: Verify the pushed images
+
+Docker Hub: https://hub.docker.com/repositories/<dockerhub-user>
+GitHub Packages: https://github.com/<github-user>?tab=packages
